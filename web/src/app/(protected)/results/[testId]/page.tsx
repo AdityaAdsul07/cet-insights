@@ -254,7 +254,7 @@ export default function ResultsPage() {
       <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <div className="rounded-2xl border border-hairline bg-card p-4 sm:p-5">
           <div className="text-xs text-ink-muted">Score</div>
-          <div className="mt-2 font-display text-3xl sm:text-4xl font-bold text-accent">
+          <div className="mt-2 font-display text-3xl sm:text-4xl font-bold text-ink">
             <CountUpNumber value={summary.earnedMarks} />
             <span className="text-lg font-normal text-ink-muted">
               /{summary.maxMarks}
@@ -314,7 +314,7 @@ export default function ResultsPage() {
                       {row.subject}
                     </span>
                     <span className="font-mono-num text-sm font-bold">
-                      {row.earnedMarks}/{row.maxMarks} m
+                      {row.earnedMarks}/{row.maxMarks} marks
                     </span>
                   </div>
                   <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-muted-surface">
@@ -371,10 +371,10 @@ export default function ResultsPage() {
                     <Link
                       href={`/practice?subject=${encodeURIComponent(
                         ch.subject
-                      )}&chapter=${encodeURIComponent(ch.chapter)}`}
-                      className="rounded-lg border border-hairline bg-card px-2.5 py-1 text-[11px] font-semibold hover:border-accent hover:text-accent"
+                      )}&chapter=${encodeURIComponent(ch.chapter)}&count=10`}
+                      className="whitespace-nowrap rounded-lg border border-hairline bg-card px-2.5 py-1 text-[11px] font-semibold hover:border-accent hover:text-accent"
                     >
-                      Practise
+                      Practise 10 Qs
                     </Link>
                   </div>
                 </div>
@@ -460,7 +460,9 @@ export default function ResultsPage() {
                       </span>
                     )}
                     <span className="font-semibold text-ink">
-                      {attempt.is_correct ? `+${q?.marks ?? 1}m` : '0m'}
+                      {attempt.is_correct
+                        ? `+${q?.marks ?? 1} ${(q?.marks ?? 1) === 1 ? 'mark' : 'marks'}`
+                        : '0 marks'}
                     </span>
                   </div>
                 </div>

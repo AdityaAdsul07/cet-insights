@@ -53,7 +53,8 @@ export function QuestionCard({
           <span
             className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${subMeta.softBg}`}
           >
-            {question.subject} · {question.marks}m
+            {question.subject} · {question.marks}{' '}
+            {question.marks === 1 ? 'mark' : 'marks'}
           </span>
           {question.difficulty && (
             <span

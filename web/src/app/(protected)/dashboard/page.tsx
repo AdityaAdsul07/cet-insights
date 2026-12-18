@@ -302,10 +302,10 @@ export default function DashboardPage() {
                 <Link
                   href={`/practice?subject=${encodeURIComponent(
                     item.subject
-                  )}&chapter=${encodeURIComponent(item.chapter)}`}
+                  )}&chapter=${encodeURIComponent(item.chapter)}&count=10`}
                   className="mt-4 inline-flex items-center justify-between rounded-lg border border-hairline bg-card px-3 py-2 text-xs font-semibold text-ink hover:border-accent hover:text-accent transition-colors"
                 >
-                  <span>Practise {item.recommendedCount} Qs</span>
+                  <span>Practise 10 Qs</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
@@ -332,7 +332,7 @@ export default function DashboardPage() {
 
         <div className="rounded-2xl border border-hairline bg-card p-4 sm:p-5">
           <div className="text-xs text-ink-muted">Overall Accuracy</div>
-          <div className="mt-2 font-display text-3xl sm:text-4xl font-bold text-accent">
+          <div className="mt-2 font-display text-3xl sm:text-4xl font-bold text-ink">
             <CountUpNumber
               value={derived.overallAccuracy}
               decimals={1}
@@ -494,10 +494,10 @@ export default function DashboardPage() {
                         <Link
                           href={`/practice?subject=${encodeURIComponent(
                             ch.subject
-                          )}&chapter=${encodeURIComponent(ch.chapter)}`}
-                          className="rounded-lg border border-hairline bg-card px-2.5 py-1 text-xs font-semibold hover:border-accent hover:text-accent"
+                          )}&chapter=${encodeURIComponent(ch.chapter)}&count=10`}
+                          className="whitespace-nowrap rounded-lg border border-hairline bg-card px-2.5 py-1 text-xs font-semibold hover:border-accent hover:text-accent"
                         >
-                          Drill
+                          Practise 10 Qs
                         </Link>
                       </div>
                     </div>
@@ -548,7 +548,7 @@ export default function DashboardPage() {
                   </div>
                   <div className="text-right font-mono-num">
                     <div className="text-sm font-bold text-ink">
-                      {score}/{maxScore}
+                      {score}/{maxScore} marks
                     </div>
                     <div className="text-[10px] text-accent">Review →</div>
                   </div>

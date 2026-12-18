@@ -18,8 +18,8 @@ export const SUBJECT_META: Record<Subject, SubjectMeta> = {
     name: 'Physics',
     short: 'PHY',
     marksPerQ: 1,
-    color: '#1D5FD6',
-    darkColor: '#5B9BFF',
+    color: '#2563EB',
+    darkColor: '#3B82F6',
     softBg: 'bg-cobalt-soft text-cobalt border-cobalt/25',
     badgeText: '1 mark / Q',
   },
@@ -27,8 +27,8 @@ export const SUBJECT_META: Record<Subject, SubjectMeta> = {
     name: 'Chemistry',
     short: 'CHEM',
     marksPerQ: 1,
-    color: '#0F766E',
-    darkColor: '#2DD4BF',
+    color: '#0D9488',
+    darkColor: '#14B8A6',
     softBg: 'bg-teal-soft text-teal border-teal/25',
     badgeText: '1 mark / Q',
   },
@@ -36,8 +36,8 @@ export const SUBJECT_META: Record<Subject, SubjectMeta> = {
     name: 'Mathematics',
     short: 'MATH',
     marksPerQ: 2,
-    color: '#B45309',
-    darkColor: '#FBBF24',
+    color: '#D97706',
+    darkColor: '#F59E0B',
     softBg: 'bg-ochre-soft text-ochre border-ochre/25',
     badgeText: '2 marks / Q',
   },
@@ -48,15 +48,15 @@ export const DIFFICULTY_META: Record<
   { color: string; bgClass: string }
 > = {
   Easy: {
-    color: '#15803D',
+    color: '#16A34A',
     bgClass: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25',
   },
   Medium: {
-    color: '#B45309',
+    color: '#EAB308',
     bgClass: 'bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-500/25',
   },
   Hard: {
-    color: '#B91C1C',
+    color: '#DC2626',
     bgClass: 'bg-rose-500/10 text-rose-700 dark:text-rose-300 border-rose-500/25',
   },
 };

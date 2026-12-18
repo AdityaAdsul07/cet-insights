@@ -34,6 +34,11 @@ function PracticeFlow() {
   const searchParams = useSearchParams();
   const initialSubject = searchParams.get('subject') as Subject | null;
   const initialChapter = searchParams.get('chapter');
+  const initialCountParam = Number(searchParams.get('count'));
+  const initialCount =
+    Number.isFinite(initialCountParam) && initialCountParam > 0
+      ? initialCountParam
+      : 10;
 
   const isDevEnv =
     process.env.NODE_ENV === 'development' || !isSupabaseConfigured();
@@ -52,7 +57,7 @@ function PracticeFlow() {
   );
   const [chapter, setChapter] = useState<string>(initialChapter ?? 'All');
   const [difficulty, setDifficulty] = useState<Difficulty | 'All'>('All');
-  const [questionCount, setQuestionCount] = useState<number>(10);
+  const [questionCount, setQuestionCount] = useState<number>(initialCount);
 
   // Active quiz state
   const [sessionId, setSessionId] = useState<string | null>(null);
@@ -107,12 +112,14 @@ function PracticeFlow() {
     return Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
   }, [playablePool, subject]);
 
-  // Reset chapter if subject changes and chapter isn't present
-  useEffect(() => {
-    if (chapter === 'All') return;
-    const exists = chaptersForSubject.some(([name]) => name === chapter);
-    if (!exists) setChapter('All');
-  }, [chaptersForSubject, chapter]);
+  const selectedChapterMissingFromPool =
+    chapter !== 'All' &&
+    !chaptersForSubject.some(([name]) => name === chapter);
+
+  function handleSelectSubject(next: Subject) {
+    setSubject(next);
+    setChapter('All');
+  }
 
   const matchingQuestions = useMemo(() => {
     return playablePool.filter((q) => {
@@ -405,7 +412,7 @@ function PracticeFlow() {
                   <button
                     key={sub}
                     type="button"
-                    onClick={() => setSubject(sub)}
+                    onClick={() => handleSelectSubject(sub)}
                     className={`rounded-xl border p-3 text-left transition-all ${
                       active
                         ? 'border-ink bg-ink text-paper'
@@ -444,6 +451,11 @@ function PracticeFlow() {
                 All available {subject} chapters (
                 {playablePool.filter((q) => q.subject === subject).length} Qs)
               </option>
+              {selectedChapterMissingFromPool && (
+                <option value={chapter}>
+                  {chapter} (0 Qs — text pending)
+                </option>
+              )}
               {chaptersForSubject.map(([name, cnt]) => (
                 <option key={name} value={name}>
                   {name} ({cnt} Qs)
