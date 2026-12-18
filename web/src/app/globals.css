@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-paper: #FAF7F2;
+  --bg-card: #FFFFFF;
+  --bg-muted: #F1ECE3;
+  --ink: #171A1F;
+  --ink-muted: #5C6470;
+  --border-hairline: #E4DDD0;
+  --accent: #D94E28;
+  --accent-hover: #BF3F1C;
+  --accent-soft: rgba(217, 78, 40, 0.10);
+
+  --cobalt: #1D5FD6;
+  --cobalt-soft: rgba(29, 95, 214, 0.10);
+  --teal: #0F766E;
+  --teal-soft: rgba(15, 118, 110, 0.10);
+  --ochre: #B45309;
+  --ochre-soft: rgba(180, 83, 9, 0.11);
+}
+
+.dark {
+  --bg-paper: #111317;
+  --bg-card: #181B21;
+  --bg-muted: #21252E;
+  --ink: #F2EFE9;
+  --ink-muted: #9AA2AF;
+  --border-hairline: #2B303B;
+  --accent: #EE6C4D;
+  --accent-hover: #F48468;
+  --accent-soft: rgba(238, 108, 77, 0.14);
+
+  --cobalt: #5B9BFF;
+  --cobalt-soft: rgba(91, 155, 255, 0.14);
+  --teal: #2DD4BF;
+  --teal-soft: rgba(45, 212, 191, 0.13);
+  --ochre: #FBBF24;
+  --ochre-soft: rgba(251, 191, 36, 0.14);
+}
+
+@theme inline {
+  --color-paper: var(--bg-paper);
+  --color-card: var(--bg-card);
+  --color-muted-surface: var(--bg-muted);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-hairline: var(--border-hairline);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-cobalt: var(--cobalt);
+  --color-cobalt-soft: var(--cobalt-soft);
+  --color-teal: var(--teal);
+  --color-teal-soft: var(--teal-soft);
+  --color-ochre: var(--ochre);
+  --color-ochre-soft: var(--ochre-soft);
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  background-color: var(--bg-paper);
+  color: var(--ink);
+}
+
+body {
+  background-color: var(--bg-paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle notebook dot grid for focused study surfaces */
+.bg-notebook-grid {
+  background-image: radial-gradient(var(--border-hairline) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Accessible focus outlines */
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* KaTeX dark mode & sizing harmony */
+.katex {
+  font-size: 1.04em;
+}
+
+.dark .katex {
+  color: var(--ink);
+}
