@@ -90,7 +90,7 @@ export function QuestionCard({
       )}
 
       {/* Question stem */}
-      <div className="mt-5 text-[15px] sm:text-base leading-relaxed text-ink">
+      <div className="mt-5 min-w-0 break-words text-[15px] sm:text-base leading-relaxed text-ink">
         <MathText text={question.question_text} />
       </div>
 
@@ -130,13 +130,13 @@ export function QuestionCard({
               aria-checked={isSelected}
               className={`flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3.5 text-left text-sm transition-all active:scale-[0.995] disabled:cursor-default ${containerClass}`}
             >
-              <div className="flex items-start gap-3">
+              <div className="flex min-w-0 items-start gap-3">
                 <span
                   className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border font-mono text-xs font-bold transition-colors ${badgeClass}`}
                 >
                   {key}
                 </span>
-                <span className="leading-relaxed">
+                <span className="min-w-0 break-words leading-relaxed">
                   <MathText text={optionsMap[key]} />
                 </span>
               </div>

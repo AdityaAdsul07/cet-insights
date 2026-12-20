@@ -6,6 +6,7 @@ import type {
   TestMode,
   TestRow,
 } from '@/types/database';
+import { MIN_VALID_ATTEMPT_SEC } from './constants';
 import { getSnapshotQuestions } from './dev-seed';
 
 const TESTS_KEY = 'cet_insight_local_tests';
@@ -132,6 +133,12 @@ export function computeLocalChapterStats(
   >();
 
   for (const a of attempts) {
+    if (
+      typeof a.time_taken_sec === 'number' &&
+      a.time_taken_sec < MIN_VALID_ATTEMPT_SEC
+    ) {
+      continue;
+    }
     const q = questionLookup.get(a.q_id);
     if (!q) continue;
     const key = `${q.subject}__${q.chapter}`;

@@ -100,13 +100,13 @@ function LoginForm() {
   }
 
   return (
-    <div className="min-h-screen bg-paper text-ink flex flex-col">
-      <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-ink text-paper font-display text-sm font-bold">
+    <div className="min-h-screen w-full bg-paper text-ink flex flex-col">
+      <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-4 sm:px-8">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-ink text-paper font-display text-sm font-bold">
             CI
           </span>
-          <span className="font-display text-base font-bold tracking-tight">
+          <span className="font-display text-base font-bold tracking-tight truncate">
             CET Insight
           </span>
         </div>
@@ -114,7 +114,7 @@ function LoginForm() {
           type="button"
           onClick={toggleTheme}
           aria-label="Toggle colour theme"
-          className="flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-card text-ink-muted hover:text-ink"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-hairline bg-card text-ink-muted hover:text-ink"
         >
           {theme === 'dark' ? (
             <Sun className="h-4 w-4" />
@@ -124,66 +124,72 @@ function LoginForm() {
         </button>
       </header>
 
-      <main className="mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 items-center gap-8 px-4 py-6 sm:px-6 lg:grid-cols-12 lg:gap-12">
+      <main className="mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 items-center gap-8 px-4 py-6 sm:px-8 lg:grid-cols-12 lg:gap-12">
         {/* Left editorial column */}
-        <section className="lg:col-span-7 space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-hairline bg-card px-3 py-1 font-mono text-xs text-ink-muted">
-            <span className="h-2 w-2 rounded-full bg-accent" />
-            MHT-CET Engineering Prep · PCM
+        <section className="min-w-0 lg:col-span-7 space-y-5 sm:space-y-6">
+          <div className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-hairline bg-card px-3 py-1 font-mono text-xs text-ink-muted">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-accent" />
+            <span className="break-words">MHT-CET Engineering Prep · PCM</span>
           </div>
 
-          <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight leading-[1.06]">
+          <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight leading-[1.08] break-words">
             Know which chapters carry the paper before you solve a single page.
           </h1>
 
-          <p className="max-w-xl text-base text-ink-muted leading-relaxed">
+          <p className="max-w-xl text-sm sm:text-base text-ink-muted leading-relaxed break-words">
             Real 2025 &amp; 2026 shift weightage, timed chapter drills, full
             CET mock tests without negative marking, and honest accuracy rules
             that only flag a chapter once you have solved 10+ questions.
           </p>
 
-          <div className="grid grid-cols-3 gap-3 pt-2 max-w-lg">
-            <div className="rounded-xl border border-hairline bg-card p-3.5">
+          <div className="grid grid-cols-1 min-[360px]:grid-cols-3 gap-2.5 sm:gap-3 pt-2 w-full max-w-lg">
+            <div className="min-w-0 rounded-xl border border-hairline bg-card p-3 sm:p-3.5">
               <div className="font-display text-2xl sm:text-3xl font-bold tabular-nums text-cobalt">
                 600
               </div>
-              <div className="mt-1 text-xs text-ink-muted">PYQs mapped</div>
+              <div className="mt-1 text-[11px] sm:text-xs text-ink-muted break-words">
+                PYQs mapped
+              </div>
             </div>
-            <div className="rounded-xl border border-hairline bg-card p-3.5">
+            <div className="min-w-0 rounded-xl border border-hairline bg-card p-3 sm:p-3.5">
               <div className="font-display text-2xl sm:text-3xl font-bold tabular-nums text-teal">
                 77
               </div>
-              <div className="mt-1 text-xs text-ink-muted">PCM chapters</div>
+              <div className="mt-1 text-[11px] sm:text-xs text-ink-muted break-words">
+                PCM chapters
+              </div>
             </div>
-            <div className="rounded-xl border border-hairline bg-card p-3.5">
+            <div className="min-w-0 rounded-xl border border-hairline bg-card p-3 sm:p-3.5">
               <div className="font-display text-2xl sm:text-3xl font-bold tabular-nums text-ochre">
                 0
               </div>
-              <div className="mt-1 text-xs text-ink-muted">Negative marks</div>
+              <div className="mt-1 text-[11px] sm:text-xs text-ink-muted break-words">
+                Negative marks
+              </div>
             </div>
           </div>
         </section>
 
         {/* Right auth card */}
-        <section className="lg:col-span-5">
-          <div className="rounded-2xl border border-hairline bg-card p-6 sm:p-7 shadow-sm">
-            <div className="flex items-center justify-between border-b border-hairline pb-4">
-              <div>
-                <h2 className="font-display text-xl font-bold">
+        <section className="min-w-0 lg:col-span-5">
+          <div className="w-full rounded-2xl border border-hairline bg-card p-5 sm:p-7 shadow-sm">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-hairline pb-4">
+              <div className="min-w-0">
+                <h2 className="font-display text-xl font-bold break-words">
                   {mode === 'signin' ? 'Sign in' : 'Create your account'}
                 </h2>
-                <p className="text-xs text-ink-muted mt-0.5">
+                <p className="text-xs text-ink-muted mt-0.5 break-words">
                   Your attempts and chapter stats stay private to you.
                 </p>
               </div>
-              <div className="flex rounded-lg bg-muted-surface p-0.5 text-xs font-medium">
+              <div className="inline-flex shrink-0 self-start sm:self-auto rounded-lg bg-muted-surface p-0.5 text-xs font-medium">
                 <button
                   type="button"
                   onClick={() => {
                     setMode('signin');
                     setErrorMsg(null);
                   }}
-                  className={`rounded-md px-2.5 py-1 transition-colors ${
+                  className={`whitespace-nowrap rounded-md px-2.5 py-1 transition-colors ${
                     mode === 'signin'
                       ? 'bg-card text-ink shadow-xs'
                       : 'text-ink-muted'
@@ -197,7 +203,7 @@ function LoginForm() {
                     setMode('signup');
                     setErrorMsg(null);
                   }}
-                  className={`rounded-md px-2.5 py-1 transition-colors ${
+                  className={`whitespace-nowrap rounded-md px-2.5 py-1 transition-colors ${
                     mode === 'signup'
                       ? 'bg-card text-ink shadow-xs'
                       : 'text-ink-muted'

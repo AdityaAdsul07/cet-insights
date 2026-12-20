@@ -84,13 +84,13 @@ export function TopChaptersChart({ data }: { data: ChapterAggregate[] }) {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="min-w-0 space-y-4">
       <div className="h-[340px] w-full">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart
             data={chartData}
             layout="vertical"
-            margin={{ top: 4, right: 20, left: 4, bottom: 4 }}
+            margin={{ top: 4, right: 14, left: 0, bottom: 4 }}
           >
             <CartesianGrid
               stroke={gridColor}
@@ -107,7 +107,7 @@ export function TopChaptersChart({ data }: { data: ChapterAggregate[] }) {
             <YAxis
               type="category"
               dataKey="shortChapter"
-              width={156}
+              width={132}
               tick={{ fill: tickColor, fontSize: 11 }}
               axisLine={false}
               tickLine={false}
@@ -253,7 +253,7 @@ export function YearComparisonChart({
           <BarChart
             data={formatted}
             layout="vertical"
-            margin={{ top: 4, right: 16, left: 4, bottom: 4 }}
+            margin={{ top: 4, right: 12, left: 0, bottom: 4 }}
           >
             <CartesianGrid
               stroke={gridColor}
@@ -270,7 +270,7 @@ export function YearComparisonChart({
             <YAxis
               type="category"
               dataKey="shortLabel"
-              width={145}
+              width={126}
               tick={{ fill: tickColor, fontSize: 11 }}
               axisLine={false}
               tickLine={false}
@@ -512,13 +512,13 @@ export function MarksDistributionChart({
         </ResponsiveContainer>
       </div>
 
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid grid-cols-1 min-[360px]:grid-cols-3 gap-2">
         {data.map((row) => {
           const meta = SUBJECT_META[row.subject];
           return (
             <div
               key={row.subject}
-              className="rounded-xl border border-hairline bg-paper p-2.5"
+              className="min-w-0 rounded-xl border border-hairline bg-paper p-2.5"
             >
               <div className="flex items-center gap-1.5 text-[11px] font-semibold">
                 <span

@@ -2,6 +2,7 @@ import type { Difficulty, Subject } from '@/types/database';
 
 export const SUBJECTS: Subject[] = ['Physics', 'Chemistry', 'Mathematics'];
 export const DIFFICULTIES: Difficulty[] = ['Easy', 'Medium', 'Hard'];
+export const MIN_VALID_ATTEMPT_SEC = 5;
 
 export interface SubjectMeta {
   name: Subject;

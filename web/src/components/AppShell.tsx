@@ -53,10 +53,10 @@ export function AppShell({ children, userEmail, isDevPreview }: AppShellProps) {
     <div className="min-h-screen bg-paper text-ink pb-20 md:pb-8">
       {/* Top editorial bar */}
       <header className="sticky top-0 z-30 border-b border-hairline bg-paper/90 backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 sm:px-8">
           <Link
             href="/insights"
-            className="flex items-center gap-2.5 group"
+            className="flex min-w-0 items-center gap-2.5 group"
             aria-label="CET Insight home"
           >
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-ink text-paper font-display text-sm font-bold tracking-tight transition-transform group-hover:-rotate-3">
@@ -155,7 +155,7 @@ export function AppShell({ children, userEmail, isDevPreview }: AppShellProps) {
       </header>
 
       {/* Main page container */}
-      <main className="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-7">
+      <main className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-8 sm:py-7">
         {children}
       </main>
 

@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import {
   Bricolage_Grotesque,
   JetBrains_Mono,
@@ -29,6 +29,11 @@ export const metadata: Metadata = {
   title: 'CET Insight — MHT CET PYQ Practice & Progress',
   description:
     'Practise real MHT CET previous-year questions, spot high-weightage chapters, and track your accuracy across Physics, Chemistry, and Mathematics.',
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
 };
 
 export default function RootLayout({

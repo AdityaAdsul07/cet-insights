@@ -81,11 +81,9 @@ export default function MockTestPage() {
       typeof window !== 'undefined'
         ? window.localStorage.getItem(DEV_SEED_STORAGE_KEY)
         : null;
-    const shouldSeed = !isSupabaseConfigured()
-      ? savedPref !== '0'
-      : isDevEnv && savedPref === '1';
+    const shouldSeed = savedPref !== '0';
     loadCatalog(shouldSeed);
-  }, [isDevEnv, loadCatalog]);
+  }, [loadCatalog]);
 
   function handleLoadDevSeed() {
     window.localStorage.setItem(DEV_SEED_STORAGE_KEY, '1');
@@ -304,7 +302,7 @@ export default function MockTestPage() {
         </div>
         <EmptyQuestionBankState
           totalMetadataCount={totalMetadataCount}
-          canLoadDevSeed={isDevEnv}
+          canLoadDevSeed={isDevEnv || totalMetadataCount >= 0}
           onLoadDevSeed={handleLoadDevSeed}
         />
       </div>
@@ -673,15 +671,15 @@ export default function MockTestPage() {
           </p>
         </div>
         {usingDevSeed && (
-          <span className="inline-flex items-center gap-1.5 self-start rounded-full border border-accent/30 bg-accent-soft px-3 py-1 font-mono text-[11px] font-medium text-accent">
-            <FlaskConical className="h-3.5 w-3.5" />
-            Using dev seed questions
+          <span className="inline-flex flex-wrap items-center gap-1.5 self-start rounded-full border border-accent/30 bg-accent-soft px-3 py-1 font-mono text-[11px] font-medium text-accent">
+            <FlaskConical className="h-3.5 w-3.5 shrink-0" />
+            <span>Sample bank (33 Qs) · full texts pending</span>
           </span>
         )}
       </div>
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        <div className="space-y-5 rounded-2xl border border-hairline bg-card p-5 sm:p-6 lg:col-span-8">
+        <div className="min-w-0 space-y-5 rounded-2xl border border-hairline bg-card p-5 sm:p-6 lg:col-span-8">
           <div>
             <span className="block text-xs font-mono uppercase tracking-wider text-ink-muted mb-2.5">
               Choose paper length
@@ -727,16 +725,16 @@ export default function MockTestPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-3 pt-1">
+          <div className="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-3">
             {SUBJECTS.map((sub) => {
               const count = Math.min(perSubjectCap, poolBySubject[sub].length);
               const meta = SUBJECT_META[sub];
               return (
                 <div
                   key={sub}
-                  className="rounded-xl border border-hairline bg-paper p-3.5"
+                  className="min-w-0 rounded-xl border border-hairline bg-paper p-3.5"
                 >
-                  <div className="text-xs font-semibold text-ink">{sub}</div>
+                  <div className="text-xs font-semibold text-ink break-words">{sub}</div>
                   <div className="mt-1 font-display text-2xl font-bold tabular-nums">
                     {count}
                     <span className="ml-1 text-xs font-normal text-ink-muted">
@@ -758,7 +756,7 @@ export default function MockTestPage() {
           </ul>
         </div>
 
-        <div className="flex flex-col justify-between rounded-2xl border border-hairline bg-card p-5 sm:p-6 lg:col-span-4">
+        <div className="min-w-0 flex flex-col justify-between rounded-2xl border border-hairline bg-card p-5 sm:p-6 lg:col-span-4">
           <div>
             <div className="text-xs font-mono uppercase tracking-wider text-ink-muted">
               Paper Summary

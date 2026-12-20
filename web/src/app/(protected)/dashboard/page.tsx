@@ -13,14 +13,19 @@ import {
   Sparkles,
   Target,
 } from 'lucide-react';
-import { SUBJECTS, SUBJECT_META } from '@/lib/constants';
+import {
+  MIN_VALID_ATTEMPT_SEC,
+  SUBJECTS,
+  SUBJECT_META,
+} from '@/lib/constants';
 import { fetchDashboardData, type DashboardPayload } from '@/lib/data-service';
 import {
   clearLocalHistory,
+  computeLocalChapterStats,
   seedSampleDevAttempts,
 } from '@/lib/local-store';
 import { buildSmartSuggestions } from '@/lib/suggestions';
-import type { Subject } from '@/types/database';
+import type { QuestionRow, Subject } from '@/types/database';
 import { CountUpNumber } from '@/components/CountUpNumber';
 import { ChartCardSkeleton, StatStripSkeleton } from '@/components/Skeletons';
 import {
@@ -63,16 +68,33 @@ export default function DashboardPage() {
 
   const derived = useMemo(() => {
     if (!data) return null;
-    const { attempts, chapterStats, weightage, questionsById } = data;
+    const { attempts, weightage, questionsById } = data;
 
-    const totalAttempted = attempts.length;
-    const totalCorrect = attempts.filter((a) => a.is_correct).length;
+    // Ignore quiz attempts under 5 seconds (rushed/accidental clicks)
+    // when computing accuracy, average time, and chapter stats on the Dashboard.
+    const validAttempts = attempts.filter(
+      (a) =>
+        a.time_taken_sec === null ||
+        a.time_taken_sec >= MIN_VALID_ATTEMPT_SEC
+    );
+    const ignoredFastCount = attempts.length - validAttempts.length;
+
+    const qLookup = new Map<string, QuestionRow>(Object.entries(questionsById));
+    const effectiveChapterStats =
+      attempts.length > 0
+        ? computeLocalChapterStats(validAttempts, qLookup)
+        : data.chapterStats;
+
+    const totalAttempted = validAttempts.length;
+    const totalCorrect = validAttempts.filter((a) => a.is_correct).length;
     const overallAccuracy =
       totalAttempted > 0
         ? Math.round((totalCorrect / totalAttempted) * 1000) / 10
         : 0;
 
-    const timed = attempts.filter((a) => typeof a.time_taken_sec === 'number');
+    const timed = validAttempts.filter(
+      (a) => typeof a.time_taken_sec === 'number'
+    );
     const avgTimeSec =
       timed.length > 0
         ? Math.round(
@@ -83,7 +105,7 @@ export default function DashboardPage() {
 
     // Subject accuracy
     const subjectStats = SUBJECTS.map((sub) => {
-      const matching = chapterStats.filter((c) => c.subject === sub);
+      const matching = effectiveChapterStats.filter((c) => c.subject === sub);
       const att = matching.reduce((s, c) => s + c.attempted, 0);
       const cor = matching.reduce((s, c) => s + c.correct, 0);
       const pct = att > 0 ? Math.round((cor / att) * 1000) / 10 : 0;
@@ -91,7 +113,7 @@ export default function DashboardPage() {
     });
 
     // Weak chapters (>= 10 attempts & < 50% accuracy)
-    const weakChapters = chapterStats
+    const weakChapters = effectiveChapterStats
       .filter((c) => c.attempted >= 10 && c.accuracy_pct < 50)
       .sort((a, b) => a.accuracy_pct - b.accuracy_pct);
 
@@ -99,7 +121,7 @@ export default function DashboardPage() {
     const byDate = new Map<string, { attempted: number; correct: number }>();
     const countsByDate: Record<string, number> = {};
 
-    for (const a of attempts) {
+    for (const a of validAttempts) {
       const iso = a.created_at.slice(0, 10);
       countsByDate[iso] = (countsByDate[iso] ?? 0) + 1;
       const entry = byDate.get(iso) ?? { attempted: 0, correct: 0 };
@@ -143,7 +165,7 @@ export default function DashboardPage() {
       }
     }
 
-    const suggestions = buildSmartSuggestions(chapterStats, weightage);
+    const suggestions = buildSmartSuggestions(effectiveChapterStats, weightage);
 
     // Recent tests summary
     const recentTests = data.tests.slice(0, 5).map((t) => {
@@ -162,10 +184,12 @@ export default function DashboardPage() {
     return {
       totalAttempted,
       totalCorrect,
+      ignoredFastCount,
       overallAccuracy,
       avgTimeSec,
       streak,
       subjectStats,
+      effectiveChapterStats,
       weakChapters,
       dailyProgress,
       countsByDate,
@@ -205,8 +229,13 @@ export default function DashboardPage() {
           <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
             Your CET Progress
           </h1>
-          <p className="text-sm text-ink-muted mt-1">
+          <p className="text-sm text-ink-muted mt-1 break-words">
             Chapters are only flagged as weak once you hit 10+ attempts.
+            Attempts under {MIN_VALID_ATTEMPT_SEC}s are ignored in accuracy and
+            average time
+            {derived.ignoredFastCount > 0
+              ? ` (${derived.ignoredFastCount} excluded)`
+              : '.'}
           </p>
         </div>
 
@@ -369,7 +398,7 @@ export default function DashboardPage() {
 
       {/* Progress Line Chart + Activity Calendar */}
       <section className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        <div className="rounded-2xl border border-hairline bg-card p-5 sm:p-6 lg:col-span-7">
+        <div className="min-w-0 rounded-2xl border border-hairline bg-card p-5 sm:p-6 lg:col-span-7">
           <div className="mb-4">
             <h2 className="font-display text-lg font-bold">
               Accuracy over time
@@ -381,7 +410,7 @@ export default function DashboardPage() {
           <ProgressLineChart data={derived.dailyProgress} />
         </div>
 
-        <div className="rounded-2xl border border-hairline bg-card p-5 sm:p-6 lg:col-span-5 flex flex-col justify-between">
+        <div className="min-w-0 rounded-2xl border border-hairline bg-card p-5 sm:p-6 lg:col-span-5 flex flex-col justify-between">
           <div>
             <h2 className="font-display text-lg font-bold">
               Activity calendar
@@ -424,7 +453,7 @@ export default function DashboardPage() {
 
       {/* Chapter Accuracy Table + Recent Tests */}
       <section className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        <div className="rounded-2xl border border-hairline bg-card p-5 sm:p-6 lg:col-span-7">
+        <div className="min-w-0 rounded-2xl border border-hairline bg-card p-5 sm:p-6 lg:col-span-7">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h2 className="font-display text-lg font-bold">
@@ -437,7 +466,7 @@ export default function DashboardPage() {
             <Target className="h-4 w-4 text-ink-muted" />
           </div>
 
-          {data.chapterStats.length === 0 ? (
+          {derived.effectiveChapterStats.length === 0 ? (
             <div className="rounded-xl border border-dashed border-hairline bg-paper p-6 text-center text-sm text-ink-muted">
               No chapter attempts yet. Start a{' '}
               <Link href="/practice" className="text-accent underline">
@@ -447,7 +476,7 @@ export default function DashboardPage() {
             </div>
           ) : (
             <div className="space-y-2.5">
-              {[...data.chapterStats]
+              {[...derived.effectiveChapterStats]
                 .sort((a, b) => a.accuracy_pct - b.accuracy_pct)
                 .map((ch) => {
                   const judgedWeak = ch.attempted >= 10 && ch.accuracy_pct < 50;
@@ -507,7 +536,7 @@ export default function DashboardPage() {
           )}
         </div>
 
-        <div className="rounded-2xl border border-hairline bg-card p-5 sm:p-6 lg:col-span-5">
+        <div className="min-w-0 rounded-2xl border border-hairline bg-card p-5 sm:p-6 lg:col-span-5">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h2 className="font-display text-lg font-bold">Recent tests</h2>

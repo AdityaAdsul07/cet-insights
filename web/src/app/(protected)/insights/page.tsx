@@ -134,18 +134,18 @@ export default function InsightsPage() {
     <div className="space-y-6">
       {/* Asymmetric Editorial Header */}
       <section className="flex flex-col gap-5 border-b border-hairline pb-6 lg:flex-row lg:items-end lg:justify-between">
-        <div className="space-y-2 max-w-2xl">
-          <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-ink-muted">
-            <Database className="h-3.5 w-3.5 text-accent" />
-            <span>
+        <div className="min-w-0 space-y-2 max-w-2xl">
+          <div className="inline-flex max-w-full flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+            <Database className="h-3.5 w-3.5 shrink-0 text-accent" />
+            <span className="break-words">
               PYQ Blueprint ·{' '}
               {dataSource === 'supabase' ? 'Live Supabase' : '2025–2026 Dataset'}
             </span>
           </div>
-          <h1 className="font-display text-2xl sm:text-4xl font-bold tracking-tight">
+          <h1 className="font-display text-2xl sm:text-4xl font-bold tracking-tight break-words">
             Where MHT-CET marks actually come from.
           </h1>
-          <p className="text-sm text-ink-muted leading-relaxed">
+          <p className="text-sm text-ink-muted leading-relaxed break-words">
             Built from {questions.length || 598} active shift questions. Filter
             by subject or exam year to spot high-frequency chapters before you
             pick what to practise next.
@@ -153,7 +153,7 @@ export default function InsightsPage() {
         </div>
 
         {/* Subject & Year Filters: single-line nowrap with horizontal scroll fallback on narrow screens */}
-        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center lg:shrink-0">
+        <div className="min-w-0 flex flex-col gap-2.5 sm:flex-row sm:items-center lg:shrink-0">
           <div
             role="group"
             aria-label="Filter by subject"
@@ -306,7 +306,7 @@ export default function InsightsPage() {
       ) : (
         <section className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           {/* Top 10 Most Repeated Chapters */}
-          <div className="rounded-2xl border border-hairline bg-card p-5 sm:p-6 lg:col-span-7">
+          <div className="min-w-0 rounded-2xl border border-hairline bg-card p-5 sm:p-6 lg:col-span-7">
             <div className="flex flex-wrap items-start justify-between gap-2 mb-4">
               <div>
                 <h2 className="font-display text-lg sm:text-xl font-bold">
@@ -338,7 +338,7 @@ export default function InsightsPage() {
           </div>
 
           {/* Year-wise Comparison */}
-          <div className="rounded-2xl border border-hairline bg-card p-5 sm:p-6 lg:col-span-5">
+          <div className="min-w-0 rounded-2xl border border-hairline bg-card p-5 sm:p-6 lg:col-span-5">
             <div className="mb-4">
               <h2 className="font-display text-lg sm:text-xl font-bold">
                 Year-wise shift comparison
@@ -370,7 +370,7 @@ export default function InsightsPage() {
         </div>
       ) : (
         <section className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          <div className="rounded-2xl border border-hairline bg-card p-5 sm:p-6 lg:col-span-6">
+          <div className="min-w-0 rounded-2xl border border-hairline bg-card p-5 sm:p-6 lg:col-span-6">
             <div className="mb-4">
               <h2 className="font-display text-lg sm:text-xl font-bold">
                 Difficulty mix
@@ -382,7 +382,7 @@ export default function InsightsPage() {
             <DifficultyMixChart data={difficultyMix} />
           </div>
 
-          <div className="rounded-2xl border border-hairline bg-card p-5 sm:p-6 lg:col-span-6">
+          <div className="min-w-0 rounded-2xl border border-hairline bg-card p-5 sm:p-6 lg:col-span-6">
             <div className="mb-4">
               <h2 className="font-display text-lg sm:text-xl font-bold">
                 Marks distribution by subject
@@ -397,7 +397,7 @@ export default function InsightsPage() {
       )}
 
       {/* Chapter-wise Weightage Explorer */}
-      <section className="rounded-2xl border border-hairline bg-card p-5 sm:p-6">
+      <section className="min-w-0 rounded-2xl border border-hairline bg-card p-5 sm:p-6">
         <div className="flex flex-col gap-4 mb-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>

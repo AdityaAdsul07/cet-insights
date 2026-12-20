@@ -101,12 +101,8 @@ export async function fetchPlayableCatalog(useDevSeed: boolean): Promise<{
     isPlayableQuestion
   );
 
-  if (
-    playable.length === 0 &&
-    useDevSeed &&
-    process.env.NODE_ENV === 'development'
-  ) {
-    // Only in development when real DB has null question_text: overlay dev seed patches
+  if (playable.length === 0 && useDevSeed) {
+    // When real DB has null question_text, overlay the bundled 33 sample question texts
     // onto matching real DB rows so q_id foreign keys remain valid if rows exist.
     const seedIds = Object.keys(DEV_QUESTION_PATCHES);
     const { data: baseRows } = await supabase
@@ -282,11 +278,8 @@ export async function fetchTestResults(testId: string): Promise<TestResultPayloa
       .in('q_id', qIds);
     if (qErr) throw new Error(qErr.message);
     for (const q of (qRows ?? []) as QuestionRow[]) {
-      // Overlay dev text in development if question_text is still null
-      const patch =
-        process.env.NODE_ENV === 'development'
-          ? DEV_QUESTION_PATCHES[q.q_id]
-          : undefined;
+      // Overlay bundled sample text if question_text is still null in DB
+      const patch = DEV_QUESTION_PATCHES[q.q_id];
       questionsById[q.q_id] =
         !q.question_text && patch
           ? {

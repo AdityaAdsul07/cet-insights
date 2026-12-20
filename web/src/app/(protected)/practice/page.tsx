@@ -85,17 +85,15 @@ function PracticeFlow() {
   }, []);
 
   useEffect(() => {
-    // In local preview without Supabase, default dev seed ON if user hasn't disabled it,
-    // or check localStorage flag when Supabase is configured in dev.
     const savedPref =
       typeof window !== 'undefined'
         ? window.localStorage.getItem(DEV_SEED_STORAGE_KEY)
         : null;
-    const shouldSeed = !isSupabaseConfigured()
-      ? savedPref !== '0'
-      : isDevEnv && savedPref === '1';
+    // Use real DB questions whenever available; fall back to bundled 33 sample questions
+    // if DB has no question_text yet unless explicitly disabled.
+    const shouldSeed = savedPref !== '0';
     loadCatalog(shouldSeed);
-  }, [isDevEnv, loadCatalog]);
+  }, [loadCatalog]);
 
   function handleLoadDevSeed() {
     window.localStorage.setItem(DEV_SEED_STORAGE_KEY, '1');
@@ -270,7 +268,7 @@ function PracticeFlow() {
           totalMetadataCount={totalMetadataCount}
           subjectLabel={subject}
           chapterLabel={chapter === 'All' ? undefined : chapter}
-          canLoadDevSeed={isDevEnv}
+          canLoadDevSeed={isDevEnv || totalMetadataCount >= 0}
           onLoadDevSeed={handleLoadDevSeed}
         />
       </div>
@@ -389,22 +387,22 @@ function PracticeFlow() {
           </p>
         </div>
         {usingDevSeed && (
-          <span className="inline-flex items-center gap-1.5 self-start rounded-full border border-accent/30 bg-accent-soft px-3 py-1 font-mono text-[11px] font-medium text-accent">
-            <FlaskConical className="h-3.5 w-3.5" />
-            Using 33 dev seed questions
+          <span className="inline-flex flex-wrap items-center gap-1.5 self-start rounded-full border border-accent/30 bg-accent-soft px-3 py-1 font-mono text-[11px] font-medium text-accent">
+            <FlaskConical className="h-3.5 w-3.5 shrink-0" />
+            <span>Sample bank (33 Qs) · full texts pending</span>
           </span>
         )}
       </div>
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         {/* Left Config */}
-        <div className="space-y-5 rounded-2xl border border-hairline bg-card p-5 sm:p-6 lg:col-span-8">
+        <div className="min-w-0 space-y-5 rounded-2xl border border-hairline bg-card p-5 sm:p-6 lg:col-span-8">
           {/* Step 1: Subject */}
           <div>
             <label className="block text-xs font-mono uppercase tracking-wider text-ink-muted mb-2.5">
               1. Choose subject
             </label>
-            <div className="grid grid-cols-3 gap-2.5">
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
               {SUBJECTS.map((sub) => {
                 const active = subject === sub;
                 const meta = SUBJECT_META[sub];
@@ -413,13 +411,13 @@ function PracticeFlow() {
                     key={sub}
                     type="button"
                     onClick={() => handleSelectSubject(sub)}
-                    className={`rounded-xl border p-3 text-left transition-all ${
+                    className={`min-w-0 rounded-xl border p-3 text-left transition-all ${
                       active
                         ? 'border-ink bg-ink text-paper'
                         : 'border-hairline bg-paper text-ink hover:border-ink/30'
                     }`}
                   >
-                    <div className="text-xs sm:text-sm font-bold">{sub}</div>
+                    <div className="text-sm font-bold break-words">{sub}</div>
                     <div
                       className={`mt-0.5 text-[11px] ${
                         active ? 'text-paper/75' : 'text-ink-muted'
@@ -513,7 +511,7 @@ function PracticeFlow() {
         </div>
 
         {/* Right Launch Card */}
-        <div className="flex flex-col justify-between rounded-2xl border border-hairline bg-card p-5 sm:p-6 lg:col-span-4">
+        <div className="min-w-0 flex flex-col justify-between rounded-2xl border border-hairline bg-card p-5 sm:p-6 lg:col-span-4">
           <div>
             <div className="text-xs font-mono uppercase tracking-wider text-ink-muted">
               Ready in pool

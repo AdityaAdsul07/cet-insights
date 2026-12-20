@@ -51,7 +51,7 @@ export function EmptyQuestionBankState({
                 className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
               >
                 <FlaskConical className="h-4 w-4" />
-                <span>Load 33 dev sample questions</span>
+                <span>Load 33 sample questions</span>
               </button>
             )}
             <Link
